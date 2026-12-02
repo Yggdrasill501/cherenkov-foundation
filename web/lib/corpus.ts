@@ -20,6 +20,7 @@ export type Provision = {
 export type Hit = { provision: Provision; score: number; citation: string };
 
 const provisions = snapshot as Provision[];
+export const CORPUS_SIZE = provisions.length;
 
 const tokens = (s: string) => s.toLowerCase().match(/[\p{L}\p{N}_]+/gu) ?? [];
 

@@ -285,9 +285,9 @@ export default function Home() {
       {/* live demo */}
       <section id="demo" className="scroll-mt-20 bg-ink text-white">
         <div className="mx-auto max-w-6xl px-5 py-28 md:py-36">
-          <Eyebrow dark>Live demo</Eyebrow>
+          <Eyebrow dark>The demo</Eyebrow>
           <H2 className="max-w-4xl">
-            Cherenkov-1: licensing a fictional Czech SMR, <span className="text-green">live.</span>
+            Cherenkov-1: a fictional Czech SMR, <span className="text-green">from dossier to signature.</span>
           </H2>
           <ol className="mt-14 grid gap-3 md:grid-cols-4">
             {demoSteps.map(([title, body], i) => (
@@ -498,8 +498,8 @@ export default function Home() {
         </span>
         <span>
           Hero footage: “Timelapse Temelín” by Rkocman,{" "}
-          <a className="underline hover:text-ink" href="https://commons.wikimedia.org/wiki/File:Temelin.ogv">Wikimedia Commons</a>,{" "}
-          <a className="underline hover:text-ink" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, re-encoded for web.
+          <a className="underline hover:text-ink" href="https://commons.wikimedia.org/wiki/File:Temelin.ogv" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>,{" "}
+          <a className="underline hover:text-ink" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, re-encoded for web.
         </span>
       </footer>
     </main>

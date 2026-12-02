@@ -11,10 +11,17 @@ const instrument = Instrument_Serif({
   display: "swap",
 });
 
+const TITLE = "Cherenkov Foundation: nuclear power, licensed at software speed";
+const DESCRIPTION =
+  "We build nuclear power plants in Europe. Open-weights AI agents write, trace and cite the licensing dossier; licensed engineers sign it.";
+
 export const metadata: Metadata = {
-  title: "Cherenkov Foundation: nuclear power, licensed at software speed",
-  description:
-    "We build nuclear power plants in Europe. Open-weights AI agents write, trace and cite the licensing dossier; licensed engineers sign it.",
+  // Absolute base for og:image / twitter:image URLs. Override per environment with NEXT_PUBLIC_SITE_URL.
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://cherenkov-foundation.vercel.app"),
+  title: { default: TITLE, template: "%s · Cherenkov Foundation" },
+  description: DESCRIPTION,
+  openGraph: { type: "website", siteName: "Cherenkov Foundation", title: TITLE, description: DESCRIPTION, url: "/" },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
