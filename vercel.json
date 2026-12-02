@@ -3,7 +3,21 @@
   "services": {
     "web": {
       "root": "web",
-      "framework": "nextjs"
+      "framework": "nextjs",
+      "bindings": [
+        { "type": "service", "service": "pipeline", "format": "url", "env": "PIPELINE_URL" },
+        { "type": "service", "service": "local_train", "format": "url", "env": "LOCAL_TRAIN_URL" }
+      ]
+    },
+    "pipeline": {
+      "root": "pipeline",
+      "framework": "fastapi",
+      "entrypoint": "main:app"
+    },
+    "local_train": {
+      "root": "pipeline/local_train",
+      "framework": "fastapi",
+      "entrypoint": "main:app"
     }
   },
   "rewrites": [

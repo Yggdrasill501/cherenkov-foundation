@@ -37,3 +37,10 @@ Fallback for the demo: base + prompt + tools on serverless, with adapter wins sh
 **D-009 — 2026-12-02 — Product = platform of country specialists, not a fine-tuned model.**
 A specialist = versioned law + procedure graph + tools + case file + adapter + human expert. Adapters are trained on
 tool-use trajectories (how a specialist works), with tool results executed against the real corpus. Adding a country = a Country Pack.
+
+**D-010 — 2026-12-02 — Vercel services: one project, three services, only `web` public.** Root `vercel.json` deploys
+`web` (Next.js, public catch-all), `pipeline` (FastAPI `main:app`, internal live corpus search) and `local_train` (FastAPI
+`main:app`, internal read-only training status). `web` holds bindings `PIPELINE_URL` and `LOCAL_TRAIN_URL`.
+`/api/search` falls back to the committed snapshot so the demo survives a pipeline outage. `mlx-lm` is marked
+`sys_platform == 'darwin'` so `local_train` installs on Vercel's Linux; training and inference stay on the Mac.
+Project Root Directory must be the repo root (it was `web` before).

@@ -34,8 +34,15 @@ uv run cherenkov export-corpus --fixtures   # corpus → web/data/corpus.json (d
 
 1. Push to GitHub.
 2. Vercel → Add New Project → import the repo → leave **Root Directory at the repo root**. The root `vercel.json`
-   defines the project as services: `web` (Next.js, root `web/`) serves every public path. The Python in `pipeline/`
-   is offline tooling and is not deployed.
+   defines three services in one project:
+   - `web` (Next.js, `web/`): the only public service, serves every path.
+   - `pipeline` (FastAPI, `pipeline/main.py`): internal. Live versioned `/search` over `pipeline/corpus/`.
+     `web` reaches it through the `PIPELINE_URL` binding; `/api/search` falls back to `web/data/corpus.json`
+     if it is unbound or fails.
+   - `local_train` (FastAPI, `pipeline/local_train/main.py`): internal. Read-only `/status` of the MLX smoke test,
+     exposed as `/api/training` via `LOCAL_TRAIN_URL`. It never trains or runs a model (MLX + weights stay local).
+
+   Vercel injects `PIPELINE_URL` / `LOCAL_TRAIN_URL`; don't set them. `vercel dev` runs all three locally.
 3. Environment variables: copy the keys from `.env.example` (`NEBIUS_API_KEY`, model IDs).
 4. Every push to `main` deploys; PRs get preview URLs.
 
