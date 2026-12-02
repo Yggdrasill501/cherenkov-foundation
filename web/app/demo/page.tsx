@@ -3,11 +3,6 @@ import { PDF, SheetViewer } from "./sheet-viewer";
 
 const REPO_URL = "https://github.com/Yggdrasill501/cherenkov-foundation";
 
-const pipeline = [
-  ["01", "Dossier → project facts", "Design summary, site data and draft chapters become one facts model.", "coming"],
-  ["02", "Czech compliance matrix", "Every requirement in force on the submission date, mapped and cited.", "coming"],
-  ["03", "German consultation draft", "Cross-border package written by the DE adapter, every statement cited.", "coming"],
-] as const;
 
 export default function Demo() {
   return (
@@ -53,17 +48,7 @@ export default function Demo() {
       <section className="mt-20">
         <p className="text-[13px] font-medium text-green-deep">Licensing agent</p>
         <h2 className="mt-2 font-serif text-3xl tracking-tight md:text-4xl">Then the paperwork, cited to the law in force.</h2>
-        <div className="mt-6 grid gap-3 md:grid-cols-4">
-          {pipeline.map(([n, title, body, status]) => (
-            <div key={n} className="rounded-2xl border border-line bg-card p-5">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-xs text-green-deep">{n}</span>
-                <span className="rounded-full border border-line px-2 py-0.5 font-mono text-[10px] text-muted">{status}</span>
-              </div>
-              <div className="mt-2 font-medium">{title}</div>
-              <p className="mt-1 text-sm text-muted">{body}</p>
-            </div>
-          ))}
+        <div className="mt-6 max-w-md">
           <div className="rounded-2xl bg-ink p-5 text-white">
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs text-green">live</span>
