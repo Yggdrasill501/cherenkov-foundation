@@ -10,6 +10,7 @@
   --color-line: #e2e0d6;
   --color-green: #76b900;
   --color-green-soft: #e8f3d1;
+  --color-green-deep: #3d6b00; /* small green text on paper: ~6:1 contrast */
 }
 
 @theme inline {
@@ -42,15 +43,7 @@ html {
     var(--color-ink);
 }
 
-.no-scrollbar { scrollbar-width: none; }
-.no-scrollbar::-webkit-scrollbar { display: none; }
 
-/* Horizontal rail whose first card lines up with the 72rem content column; scroll-padding keeps snap from eating the gutter. */
-.rail {
-  --rail-gutter: max(1.25rem, calc((100vw - 72rem) / 2 + 1.25rem));
-  padding-inline: var(--rail-gutter);
-  scroll-padding-inline: var(--rail-gutter);
-}
 
 /* Product tour: each view fades up when it becomes active. */
 @keyframes tour-in {

@@ -5,7 +5,8 @@ import { matrixRows, StatusPill } from "./landing-shared";
 
 /* Scroll-driven product tour: the workspace window stays pinned while the steps scroll past.
    Each step swaps the window's view, and each view shows the menu, popover or modal for that step.
-   All content is illustrative: fictional project (Cherenkov-1), fixture law (FIX-*), no real provisions. */
+   Fictional project (Cherenkov-1) and illustrative mapping; every citation is a real provision from web/data/corpus.json
+   valid on the mock submission date 2026-12-01. */
 
 const steps = [
   {
@@ -105,7 +106,7 @@ function FactsView() {
     ["Reactor", "SMR, pressurised water", "design summary, p. 3"],
     ["Site country", "CZ (fictional site)", "site data, sheet 1"],
     ["Neighbour within screening distance", "DE", "site data, sheet 4"],
-    ["Submission date", "2026-03-01", "cover letter"],
+    ["Submission date", "2026-12-01", "cover letter"],
   ] as const;
   return (
     <div className="relative">
@@ -136,28 +137,32 @@ function LawView() {
   return (
     <div className="relative space-y-3">
       <div className="flex flex-wrap items-center gap-2 text-[12px]">
-        {["CZ", "Euratom", "Espoo"].map((j) => (
+        {["CZ", "DE", "EU"].map((j) => (
           <span key={j} className="rounded-full border border-line px-3 py-1">{j}</span>
         ))}
-        <span className="ml-auto rounded-full bg-ink px-3 py-1 font-mono text-[11px] text-white">as of 2026-03-01 ▾</span>
+        <span className="ml-auto rounded-full bg-ink px-3 py-1 font-mono text-[11px] text-white">as of 2026-12-01 ▾</span>
       </div>
       <Menu className="right-0 top-10 w-64">
-        <MenuItem active>2026-03-01 · submission date <span>✓</span></MenuItem>
+        <MenuItem active>2026-12-01 · submission date <span>✓</span></MenuItem>
         <MenuItem>Today · 2026-12-02</MenuItem>
         <MenuItem>Pick a date…</MenuItem>
       </Menu>
       <ul className="space-y-2 pt-1 font-mono text-[11px]">
-        <li className="rounded-xl border border-green bg-green-soft px-4 py-3">
-          <div className="flex justify-between"><span>FIX-1/2020 § 3 · v2</span><span>in force</span></div>
-          <div className="mt-1 text-muted">valid from 2025-07-01 · siting licence application</div>
+        <li className="rounded-xl border border-line px-4 py-2.5 text-muted">
+          <div className="flex justify-between gap-3 line-through decoration-muted/50"><span>263/2016 Sb. § 9 odst. 1</span><span>2017 → 2025-07-01</span></div>
+          <div className="mt-1">superseded before 2026-12-01: excluded</div>
         </li>
-        <li className="rounded-xl border border-line px-4 py-3 text-muted">
-          <div className="flex justify-between line-through decoration-muted/50"><span>FIX-1/2020 § 3 · v1</span><span>2020 → 2025-07-01</span></div>
-          <div className="mt-1">not in force on 2026-03-01: excluded</div>
+        <li className="rounded-xl border border-line px-4 py-2.5 text-muted">
+          <div className="flex justify-between gap-3 line-through decoration-muted/50"><span>100/2001 Sb. § 9f odst. 1</span><span>from 2027-01-01</span></div>
+          <div className="mt-1">not yet in force on 2026-12-01: excluded</div>
         </li>
-        <li className="rounded-xl border border-line px-4 py-3">
-          <div className="flex justify-between"><span>FIX-DE § 1</span><span>in force</span></div>
-          <div className="mt-1 text-muted">valid from 2019-01-01 · consulted party DE</div>
+        <li className="rounded-xl border border-green bg-green-soft px-4 py-2.5">
+          <div className="flex justify-between gap-3"><span>263/2016 Sb. § 9 odst. 1</span><span>in force</span></div>
+          <div className="mt-1 text-muted">valid from 2025-07-01 · licence to site a nuclear installation</div>
+        </li>
+        <li className="rounded-xl border border-green bg-green-soft px-4 py-2.5">
+          <div className="flex justify-between gap-3"><span>UVPG § 59 Abs. 1</span><span>in force</span></div>
+          <div className="mt-1 text-muted">valid from 2026-11-18 · public participation in DE, projects abroad</div>
         </li>
       </ul>
     </div>
@@ -187,15 +192,15 @@ function MatrixView() {
           </div>
         ))}
       </div>
-      <div className="absolute left-6 right-6 top-[calc(100%-1.75rem)] z-20 rounded-xl border border-line bg-card p-4 text-[12px] shadow-[0_24px_48px_-12px_rgba(12,13,10,0.4)] sm:left-auto sm:w-72">
+      <div className="absolute left-6 right-6 top-[calc(100%-0.25rem)] z-20 rounded-xl border border-line bg-card p-4 text-[12px] shadow-[0_24px_48px_-12px_rgba(12,13,10,0.4)] sm:left-auto sm:w-72">
         <div className="flex items-center justify-between">
-          <span className="font-semibold">Transboundary impact screening</span>
+          <span className="font-semibold">EIA documentation in German</span>
           <StatusPill s="gap" />
         </div>
-        <p className="mt-2 text-muted">Required in the siting licence application. Not found in PSAR ch. 2 or the environmental baseline.</p>
-        <p className="mt-2 rounded-md bg-paper px-2 py-1.5 font-mono text-[10px] text-muted">FIX-1/2020 § 3, version valid from 2025-07-01</p>
+        <p className="mt-2 text-muted">Documentation must also be submitted in the affected state&apos;s official language. Germany is affected; no German version found.</p>
+        <p className="mt-2 rounded-md bg-paper px-2 py-1.5 font-mono text-[10px] text-muted">100/2001 Sb. § 13 odst. 3, version valid from 2017-11-01</p>
         <div className="mt-3 flex gap-2">
-          <span className="rounded-full bg-ink px-3 py-1 text-white">Open provision</span>
+          <span className="rounded-full bg-ink px-3 py-1 text-white">Draft in German</span>
           <span className="rounded-full border border-line px-3 py-1">Assign</span>
         </div>
       </div>
@@ -218,12 +223,14 @@ function DraftView() {
         <div className="mt-3 text-[13px] font-semibold">1. Beschreibung des Vorhabens</div>
         <p className="mt-2 font-serif text-[16px] leading-snug">
           Das Vorhaben Cherenkov-1 umfasst die Errichtung eines kleinen modularen Reaktors an einem Standort in Tschechien.
-          Die Öffentlichkeit in Deutschland erhält Gelegenheit, in deutscher Sprache Stellung zu nehmen.
-          <sup className="ml-0.5 font-sans text-[10px] text-muted">[1]</sup>
+          Die Unterlagen werden auch in deutscher Sprache vorgelegt.<sup className="ml-0.5 font-sans text-[10px] text-muted">[1]</sup>{" "}
+          Die zuständige deutsche Behörde macht das Vorhaben in den voraussichtlich betroffenen Gebieten bekannt.
+          <sup className="ml-0.5 font-sans text-[10px] text-muted">[2]</sup>
         </p>
-        <p className="mt-3 border-t border-line pt-2 font-mono text-[10px] text-muted">
-          [1] FIX-DE § 1, version valid from 2019-01-01 (fixture, kein geltendes Recht)
-        </p>
+        <div className="mt-3 space-y-0.5 border-t border-line pt-2 font-mono text-[10px] text-muted">
+          <p>[1] 100/2001 Sb. § 13 odst. 3, Fassung gültig ab 2017-11-01</p>
+          <p>[2] UVPG § 59 Abs. 1, Fassung gültig ab 2026-11-18</p>
+        </div>
       </div>
       <div className="absolute -right-1 top-24 z-20 hidden w-52 rounded-xl border border-line bg-card p-3 text-[11px] shadow-[0_18px_40px_-12px_rgba(12,13,10,0.35)] sm:block">
         <div className="font-semibold">Facts used</div>
@@ -248,7 +255,7 @@ function SignOffView() {
       <div className="absolute inset-0 flex items-center justify-center rounded-xl bg-ink/20 backdrop-blur-[2px]">
         <div className="w-[92%] max-w-sm rounded-2xl border border-line bg-card p-5 text-[12px] shadow-[0_32px_64px_-16px_rgba(12,13,10,0.5)]">
           <div className="text-[14px] font-semibold">Send for review and signature</div>
-          <div className="mt-1 text-muted">Cherenkov-1 · siting licence · as of 2026-03-01</div>
+          <div className="mt-1 text-muted">Cherenkov-1 · siting licence · as of 2026-12-01</div>
           <div className="mt-4 grid grid-cols-3 gap-2 text-center">
             {[["2", "addressed"], ["1", "partial"], ["1", "gap"]].map(([n, l]) => (
               <div key={l} className="rounded-lg bg-paper py-2">

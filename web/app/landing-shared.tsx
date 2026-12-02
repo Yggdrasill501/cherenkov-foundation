@@ -1,12 +1,16 @@
-// Shared bits for the landing page mockups. Everything shown is illustrative: fictional project, fixture law.
+// Shared bits for the landing page mockups.
+// Project Cherenkov-1 is fictional and the requirement → dossier mapping is illustrative, but every citation below is a
+// real provision from web/data/corpus.json, valid on the mock submission date (SUBMISSION_DATE).
+
+export const SUBMISSION_DATE = "2026-12-01";
 
 export type Status = "addressed" | "partial" | "gap" | "cannot_verify";
 
-export const matrixRows: { req: string; where: string; status: Status }[] = [
-  { req: "Site report: seismic hazard", where: "Ch. 2.5, §2.5.1", status: "addressed" },
-  { req: "Site report: flooding", where: "Ch. 2.4", status: "addressed" },
-  { req: "Extreme weather", where: "Ch. 2.3, partly", status: "partial" },
-  { req: "Transboundary impact screening", where: "not found", status: "gap" },
+export const matrixRows: { req: string; where: string; status: Status; cite: string }[] = [
+  { req: "Siting licence from the regulator", where: "Application, ch. 1", status: "addressed", cite: "263/2016 Sb. § 9 odst. 1 · v. 2025-07-01" },
+  { req: "Decision timeline in the schedule", where: "Schedule, § 3", status: "addressed", cite: "263/2016 Sb. § 19 odst. 2 · v. 2025-07-01" },
+  { req: "Transboundary notification", where: "EIA notice, partly", status: "partial", cite: "100/2001 Sb. § 13 odst. 1 · v. 2017-11-01" },
+  { req: "EIA documentation in German", where: "not found", status: "gap", cite: "100/2001 Sb. § 13 odst. 3 · v. 2017-11-01" },
 ];
 
 const statusStyle: Record<Status, string> = {
