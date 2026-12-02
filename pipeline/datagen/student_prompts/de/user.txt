@@ -1,0 +1,12 @@
+Stichtag: $as_of
+Adressat: $authority
+Zweck: $purpose
+Anfrage: $request
+
+ProjectFacts:
+$project_json
+
+Abgerufene Bestimmungen:
+$context
+
+Antwortformat: $format

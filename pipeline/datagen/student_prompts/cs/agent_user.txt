@@ -1,0 +1,7 @@
+Rozhodný den: $as_of
+Adresát: $authority
+Účel: $purpose
+Zadání: $request
+
+ProjectFacts:
+$project_json

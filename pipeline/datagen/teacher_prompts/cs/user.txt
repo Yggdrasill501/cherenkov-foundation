@@ -1,0 +1,20 @@
+Úkol: $task_instruction
+
+Rozhodný den (as_of): $as_of
+Adresát: $authority
+Účel: $purpose
+Fáze: $phase
+
+Poznámky ke scénáři (jen pro tebe; nepřebírej je do odpovědi a nezmiňuj je):
+$hints
+
+Požadavek uživatele:
+$request
+
+ProjectFacts (výtah z dokumentace):
+$project_json
+
+Vyhledaná ustanovení (kontext):
+$context
+
+Nyní vypiš pouze objekt JSON.

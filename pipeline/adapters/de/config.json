@@ -1,0 +1,26 @@
+{
+  "cc": "de",
+  "base_model": "Qwen/Qwen3-14B",
+  "suffix": "cherenkov-de",
+  "train_file": "data/train_de.jsonl",
+  "eval_file": "data/eval_de.jsonl",
+  "seed": 0,
+  "hyperparameters": {
+    "lora": true,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "n_epochs": 3,
+    "learning_rate": 0.0001,
+    "batch_size": 8,
+    "warmup_ratio": 0.03,
+    "context_length": 8192,
+    "packing": true
+  },
+  "_notes": [
+    "Base model and hyperparameter names from docs/nebius.md (checked 2026-12-02). lora defaults to false on Nebius: keep it true.",
+    "learning_rate 1e-4 is a common LoRA starting point (Nebius default 1e-5); tune on eval loss.",
+    "context_length 8192 is enough for examples kept under ~6k approx tokens; raise only if P95-P99 lengths need it.",
+    "Training price is not public: read the per-1M-token rate for Qwen3-14B in the Nebius console before running."
+  ]
+}

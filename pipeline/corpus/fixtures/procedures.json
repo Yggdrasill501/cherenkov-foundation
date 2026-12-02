@@ -1,0 +1,95 @@
+{
+  "_fixture": "FIXTURE: illustrative procedure graph for development and synthetic data. NOT verified law, NOT legal advice. Real procedure graphs (per jurisdiction, versioned) replace this file later.",
+  "stages": [
+    {
+      "jurisdiction": "DE",
+      "phase": "eia",
+      "stage": "Grenzüberschreitende Beteiligung Deutschlands an der Umweltprüfung eines Vorhabens im Nachbarstaat (FIXTURE)",
+      "authority": "zuständige deutsche Behörde für die grenzüberschreitende Beteiligung (FIXTURE, nicht verifiziert)",
+      "required_documents": ["Beschreibung des Vorhabens in deutscher Sprache", "Angaben zu möglichen grenzüberschreitenden Umweltauswirkungen", "Allgemein verständliche nichttechnische Zusammenfassung"],
+      "participation_steps": ["Unterrichtung der deutschen Behörden", "Auslegung der Unterlagen für die deutsche Öffentlichkeit", "Stellungnahmen und Erörterung", "Übermittlung der Entscheidung"],
+      "basis": [{"jurisdiction": "DE", "act_id": "FIX-DE", "provision_id": "§ 1"}]
+    },
+    {
+      "jurisdiction": "DE",
+      "phase": "siting",
+      "stage": "Unterrichtung Deutschlands über das Standortverfahren im Nachbarstaat (FIXTURE)",
+      "authority": "zuständige deutsche Behörde für die grenzüberschreitende Beteiligung (FIXTURE, nicht verifiziert)",
+      "required_documents": ["Kurzbeschreibung des Vorhabens in deutscher Sprache", "Angaben zum Standort"],
+      "participation_steps": ["Unterrichtung der deutschen Behörden", "Hinweis auf spätere Beteiligung im Umweltverfahren"],
+      "basis": [{"jurisdiction": "CZ", "act_id": "FIX-1/2020", "provision_id": "§ 3"}]
+    },
+    {
+      "jurisdiction": "DE",
+      "phase": "construction",
+      "stage": "Unterrichtung Deutschlands über das Errichtungsverfahren im Nachbarstaat (FIXTURE)",
+      "authority": "zuständige deutsche Behörde für die grenzüberschreitende Beteiligung (FIXTURE, nicht verifiziert)",
+      "required_documents": ["Kurzbeschreibung des Vorhabens in deutscher Sprache", "Stand des Verfahrens"],
+      "participation_steps": ["Unterrichtung der deutschen Behörden"],
+      "basis": []
+    },
+    {
+      "jurisdiction": "DE",
+      "phase": "operation",
+      "stage": "Unterrichtung Deutschlands über eine Änderung des Betriebs im Nachbarstaat (FIXTURE)",
+      "authority": "zuständige deutsche Behörde für die grenzüberschreitende Beteiligung (FIXTURE, nicht verifiziert)",
+      "required_documents": ["Beschreibung der Änderung in deutscher Sprache"],
+      "participation_steps": ["Unterrichtung der deutschen Behörden"],
+      "basis": []
+    },
+    {
+      "jurisdiction": "DE",
+      "phase": "decommissioning",
+      "stage": "Genehmigung für Stilllegung und Abbau (FIXTURE)",
+      "authority": "atomrechtliche Genehmigungsbehörde des Landes (FIXTURE, nicht verifiziert)",
+      "required_documents": ["Stilllegungs- und Abbaukonzept", "Sicherheitsbericht zum Abbau", "Angaben zur radiologischen Charakterisierung", "Reststoff- und Abfallkonzept"],
+      "participation_steps": ["Antragstellung", "Öffentlichkeitsbeteiligung (Umfang nach geltendem Recht prüfen)", "Prüfung durch Behörde und Sachverständige", "Entscheidung"],
+      "basis": []
+    },
+    {
+      "jurisdiction": "CZ",
+      "phase": "siting",
+      "stage": "Povolení k umístění jaderného zařízení (FIXTURE)",
+      "authority": "Státní úřad pro jadernou bezpečnost (FIXTURE, neověřeno)",
+      "required_documents": ["Zpráva o lokalitě", "Posouzení seismického a povodňového ohrožení"],
+      "participation_steps": ["Podání žádosti", "Posouzení úřadem", "Rozhodnutí"],
+      "basis": [{"jurisdiction": "CZ", "act_id": "FIX-1/2020", "provision_id": "§ 3"}]
+    },
+    {
+      "jurisdiction": "CZ",
+      "phase": "eia",
+      "stage": "Posuzování vlivů na životní prostředí včetně přeshraničního posuzování (FIXTURE)",
+      "authority": "příslušný úřad pro posuzování vlivů (FIXTURE, neověřeno)",
+      "required_documents": ["Dokumentace vlivů záměru", "Netechnické shrnutí", "Podklady pro dotčené státy"],
+      "participation_steps": ["Oznámení záměru", "Zapojení veřejnosti a dotčených států", "Stanovisko"],
+      "basis": []
+    },
+    {
+      "jurisdiction": "CZ",
+      "phase": "construction",
+      "stage": "Povolení k výstavbě jaderného zařízení (FIXTURE)",
+      "authority": "Státní úřad pro jadernou bezpečnost (FIXTURE, neověřeno)",
+      "required_documents": ["Předběžná bezpečnostní zpráva", "Popis projektu", "Dokumentace systému řízení"],
+      "participation_steps": ["Podání žádosti", "Posouzení úřadem", "Rozhodnutí"],
+      "basis": []
+    },
+    {
+      "jurisdiction": "CZ",
+      "phase": "operation",
+      "stage": "Provoz a periodické hodnocení bezpečnosti (FIXTURE)",
+      "authority": "Státní úřad pro jadernou bezpečnost (FIXTURE, neověřeno)",
+      "required_documents": ["Zpráva o periodickém hodnocení bezpečnosti", "Popis změn"],
+      "participation_steps": ["Předložení zprávy", "Posouzení úřadem"],
+      "basis": []
+    },
+    {
+      "jurisdiction": "CZ",
+      "phase": "decommissioning",
+      "stage": "Povolení k vyřazování z provozu (FIXTURE)",
+      "authority": "Státní úřad pro jadernou bezpečnost (FIXTURE, neověřeno)",
+      "required_documents": ["Koncepce vyřazování z provozu", "Bezpečnostní zpráva pro vyřazování", "Koncepce nakládání s odpady"],
+      "participation_steps": ["Podání žádosti", "Posouzení úřadem", "Rozhodnutí"],
+      "basis": []
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "$defs": {
+    "Jurisdiction": {
+      "enum": [
+        "EU",
+        "INTL",
+        "CZ",
+        "DE"
+      ],
+      "title": "Jurisdiction",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "claim": {
+      "description": "The sentence this citation supports",
+      "title": "Claim",
+      "type": "string"
+    },
+    "jurisdiction": {
+      "$ref": "#/$defs/Jurisdiction"
+    },
+    "act_id": {
+      "title": "Act Id",
+      "type": "string"
+    },
+    "provision_id": {
+      "title": "Provision Id",
+      "type": "string"
+    },
+    "valid_on": {
+      "description": "The as_of date the provision was checked against",
+      "format": "date",
+      "title": "Valid On",
+      "type": "string"
+    },
+    "url": {
+      "title": "Url",
+      "type": "string"
+    }
+  },
+  "required": [
+    "claim",
+    "jurisdiction",
+    "act_id",
+    "provision_id",
+    "valid_on",
+    "url"
+  ],
+  "title": "Citation",
+  "type": "object"
+}

@@ -1,0 +1,156 @@
+{
+  "$defs": {
+    "DossierDocument": {
+      "properties": {
+        "doc_id": {
+          "title": "Doc Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "kind": {
+          "description": "e.g. 'design summary', 'site report', 'PSAR chapter', 'EIA documentation'",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "doc_id",
+        "title",
+        "kind"
+      ],
+      "title": "DossierDocument",
+      "type": "object"
+    },
+    "Jurisdiction": {
+      "enum": [
+        "EU",
+        "INTL",
+        "CZ",
+        "DE"
+      ],
+      "title": "Jurisdiction",
+      "type": "string"
+    },
+    "Phase": {
+      "enum": [
+        "siting",
+        "eia",
+        "construction",
+        "commissioning",
+        "operation",
+        "decommissioning"
+      ],
+      "title": "Phase",
+      "type": "string"
+    }
+  },
+  "description": "What the dossier says. Extracted, never invented: unknowns go to `unknowns`.",
+  "properties": {
+    "project_name": {
+      "title": "Project Name",
+      "type": "string"
+    },
+    "site_country": {
+      "$ref": "#/$defs/Jurisdiction"
+    },
+    "site_description": {
+      "title": "Site Description",
+      "type": "string"
+    },
+    "phase": {
+      "$ref": "#/$defs/Phase"
+    },
+    "reactor_technology": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reactor Technology"
+    },
+    "thermal_power_mwt": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Thermal Power Mwt"
+    },
+    "electric_power_mwe": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Electric Power Mwe"
+    },
+    "units": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Units"
+    },
+    "cooling": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cooling"
+    },
+    "neighbouring_states_within_reach": {
+      "items": {
+        "$ref": "#/$defs/Jurisdiction"
+      },
+      "title": "Neighbouring States Within Reach",
+      "type": "array"
+    },
+    "documents": {
+      "items": {
+        "$ref": "#/$defs/DossierDocument"
+      },
+      "title": "Documents",
+      "type": "array"
+    },
+    "unknowns": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Unknowns",
+      "type": "array"
+    }
+  },
+  "required": [
+    "project_name",
+    "site_country",
+    "site_description",
+    "phase"
+  ],
+  "title": "ProjectFacts",
+  "type": "object"
+}

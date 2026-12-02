@@ -1,0 +1,11 @@
+{
+  "authority": {"CZ": "Státní úřad pro jadernou bezpečnost", "DE": "německé úřady"},
+  "context_labels": {"jurisdiction": "Jurisdikce", "source": "Zdroj", "binding": "Závaznost",
+                     "valid": "platí od {valid_from} do {valid_to}", "open_end": "neomezeně", "text": "Text",
+                     "none": "(žádná ustanovení nebyla vyhledána)"},
+  "formats": {
+    "compliance_item": "objekt JSON ComplianceItem {\"requirement\": str, \"status\": \"addressed|partial|gap|not_applicable|cannot_verify\", \"evidence\": [{\"doc_id\", \"locator\", \"quote\"?}], \"citations\": [{\"claim\", \"jurisdiction\", \"act_id\", \"provision_id\", \"valid_on\", \"url\"}], \"open_questions\": [str], \"notes\"?: str}",
+    "draft_section": "objekt JSON DraftSection {\"target_authority\", \"language\", \"purpose\", \"heading\", \"paragraphs\": [{\"text\", \"citations\": [Citation]}], \"adapter\"}",
+    "alternative": "Žádá-li požadavek hodnocení bezpečnosti, chybějí-li potřebné údaje nebo nepodporuje-li odpověď žádné platné ustanovení, pak místo toho objekt JSON RefusalOrQuestion {\"action\": \"refuse|ask|cannot_verify\", \"language\", \"message\", \"questions\": [str], \"escalate_to\"?: str, \"citations\": [Citation]}."
+  }
+}

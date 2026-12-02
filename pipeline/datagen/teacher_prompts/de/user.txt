@@ -1,0 +1,20 @@
+Aufgabe: $task_instruction
+
+Stichtag (as_of): $as_of
+Adressat: $authority
+Zweck: $purpose
+Phase: $phase
+
+Hinweise zum Szenario (nur für dich; nicht in die Antwort übernehmen und nicht erwähnen, dass es Hinweise gab):
+$hints
+
+Anfrage des Nutzers:
+$request
+
+ProjectFacts (Auszug aus dem Dossier):
+$project_json
+
+Abgerufene Bestimmungen (Kontext):
+$context
+
+Gib jetzt nur das JSON-Objekt aus.

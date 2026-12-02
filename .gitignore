@@ -1,0 +1,44 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# node
+node_modules/
+.pnpm-store/
+.next/
+out/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# data we never commit (raw downloads, big generations, model weights)
+pipeline/corpus/raw/
+pipeline/data/synthetic/
+pipeline/adapters/*/weights/
+
+# os / editors
+.DS_Store
+.idea/
+.vscode/
+.claude/.cc-writes/
+
+# turbo
+.turbo/
+
+# local MLX smoke test (model weights, trained adapters)
+pipeline/local_train/models/
+pipeline/local_train/adapters/
+pipeline/local_train/.venv/
+
+# generated training files (may contain mock data)
+pipeline/data/train_*.jsonl
+pipeline/data/eval_*.jsonl
+pipeline/data/*.meta.json

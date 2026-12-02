@@ -1,0 +1,23 @@
+# mlx_lm.lora config for the local smoke test (run from pipeline/local_train)
+model: models/Qwen3-4B-4bit
+train: true
+data: data/mlx            # train.jsonl / valid.jsonl, {"messages", "tools"} per line
+fine_tune_type: lora
+mask_prompt: true         # loss only on the last (assistant) message of each example
+num_layers: 16            # LoRA on the last 16 of 36 layers
+batch_size: 1
+grad_accumulation_steps: 2
+iters: 200
+learning_rate: 1.0e-4
+max_seq_length: 3200      # longest example is ~3070 tokens (tool schemas alone are ~1.5k)
+grad_checkpoint: true
+steps_per_report: 10
+steps_per_eval: 50
+val_batches: -1           # whole validation set (21 examples)
+save_every: 100
+adapter_path: adapters/qwen3-4b-de-smoke
+seed: 0
+lora_parameters:
+  rank: 8
+  dropout: 0.0
+  scale: 20.0

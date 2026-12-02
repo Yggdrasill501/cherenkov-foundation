@@ -1,0 +1,359 @@
+{
+  "$defs": {
+    "AdapterTraceEntry": {
+      "properties": {
+        "part": {
+          "title": "Part",
+          "type": "string"
+        },
+        "adapter": {
+          "title": "Adapter",
+          "type": "string"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        }
+      },
+      "required": [
+        "part",
+        "adapter",
+        "model"
+      ],
+      "title": "AdapterTraceEntry",
+      "type": "object"
+    },
+    "Citation": {
+      "properties": {
+        "claim": {
+          "description": "The sentence this citation supports",
+          "title": "Claim",
+          "type": "string"
+        },
+        "jurisdiction": {
+          "$ref": "#/$defs/Jurisdiction"
+        },
+        "act_id": {
+          "title": "Act Id",
+          "type": "string"
+        },
+        "provision_id": {
+          "title": "Provision Id",
+          "type": "string"
+        },
+        "valid_on": {
+          "description": "The as_of date the provision was checked against",
+          "format": "date",
+          "title": "Valid On",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "claim",
+        "jurisdiction",
+        "act_id",
+        "provision_id",
+        "valid_on",
+        "url"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "ComplianceItem": {
+      "properties": {
+        "requirement": {
+          "description": "Requirement in plain words, as stated by the cited provision",
+          "title": "Requirement",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/CoverageStatus"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "minItems": 1,
+          "title": "Citations",
+          "type": "array"
+        },
+        "open_questions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Open Questions",
+          "type": "array"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "requirement",
+        "status",
+        "citations"
+      ],
+      "title": "ComplianceItem",
+      "type": "object"
+    },
+    "CoverageStatus": {
+      "description": "Documentation coverage, never a safety verdict (D-004).",
+      "enum": [
+        "addressed",
+        "partial",
+        "gap",
+        "not_applicable",
+        "cannot_verify"
+      ],
+      "title": "CoverageStatus",
+      "type": "string"
+    },
+    "DossierDocument": {
+      "properties": {
+        "doc_id": {
+          "title": "Doc Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "kind": {
+          "description": "e.g. 'design summary', 'site report', 'PSAR chapter', 'EIA documentation'",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "doc_id",
+        "title",
+        "kind"
+      ],
+      "title": "DossierDocument",
+      "type": "object"
+    },
+    "Evidence": {
+      "properties": {
+        "doc_id": {
+          "title": "Doc Id",
+          "type": "string"
+        },
+        "locator": {
+          "description": "section / page / paragraph in the dossier",
+          "title": "Locator",
+          "type": "string"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quote"
+        }
+      },
+      "required": [
+        "doc_id",
+        "locator"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Jurisdiction": {
+      "enum": [
+        "EU",
+        "INTL",
+        "CZ",
+        "DE"
+      ],
+      "title": "Jurisdiction",
+      "type": "string"
+    },
+    "Phase": {
+      "enum": [
+        "siting",
+        "eia",
+        "construction",
+        "commissioning",
+        "operation",
+        "decommissioning"
+      ],
+      "title": "Phase",
+      "type": "string"
+    },
+    "ProjectFacts": {
+      "description": "What the dossier says. Extracted, never invented: unknowns go to `unknowns`.",
+      "properties": {
+        "project_name": {
+          "title": "Project Name",
+          "type": "string"
+        },
+        "site_country": {
+          "$ref": "#/$defs/Jurisdiction"
+        },
+        "site_description": {
+          "title": "Site Description",
+          "type": "string"
+        },
+        "phase": {
+          "$ref": "#/$defs/Phase"
+        },
+        "reactor_technology": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reactor Technology"
+        },
+        "thermal_power_mwt": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Thermal Power Mwt"
+        },
+        "electric_power_mwe": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Electric Power Mwe"
+        },
+        "units": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Units"
+        },
+        "cooling": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cooling"
+        },
+        "neighbouring_states_within_reach": {
+          "items": {
+            "$ref": "#/$defs/Jurisdiction"
+          },
+          "title": "Neighbouring States Within Reach",
+          "type": "array"
+        },
+        "documents": {
+          "items": {
+            "$ref": "#/$defs/DossierDocument"
+          },
+          "title": "Documents",
+          "type": "array"
+        },
+        "unknowns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unknowns",
+          "type": "array"
+        }
+      },
+      "required": [
+        "project_name",
+        "site_country",
+        "site_description",
+        "phase"
+      ],
+      "title": "ProjectFacts",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "project": {
+      "$ref": "#/$defs/ProjectFacts"
+    },
+    "jurisdiction": {
+      "$ref": "#/$defs/Jurisdiction"
+    },
+    "as_of": {
+      "format": "date",
+      "title": "As Of",
+      "type": "string"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/ComplianceItem"
+      },
+      "title": "Items",
+      "type": "array"
+    },
+    "missing_info": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Info",
+      "type": "array"
+    },
+    "adapter_trace": {
+      "items": {
+        "$ref": "#/$defs/AdapterTraceEntry"
+      },
+      "title": "Adapter Trace",
+      "type": "array"
+    }
+  },
+  "required": [
+    "project",
+    "jurisdiction",
+    "as_of",
+    "items"
+  ],
+  "title": "ComplianceMatrix",
+  "type": "object"
+}

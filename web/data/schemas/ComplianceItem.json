@@ -1,0 +1,148 @@
+{
+  "$defs": {
+    "Citation": {
+      "properties": {
+        "claim": {
+          "description": "The sentence this citation supports",
+          "title": "Claim",
+          "type": "string"
+        },
+        "jurisdiction": {
+          "$ref": "#/$defs/Jurisdiction"
+        },
+        "act_id": {
+          "title": "Act Id",
+          "type": "string"
+        },
+        "provision_id": {
+          "title": "Provision Id",
+          "type": "string"
+        },
+        "valid_on": {
+          "description": "The as_of date the provision was checked against",
+          "format": "date",
+          "title": "Valid On",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "claim",
+        "jurisdiction",
+        "act_id",
+        "provision_id",
+        "valid_on",
+        "url"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "CoverageStatus": {
+      "description": "Documentation coverage, never a safety verdict (D-004).",
+      "enum": [
+        "addressed",
+        "partial",
+        "gap",
+        "not_applicable",
+        "cannot_verify"
+      ],
+      "title": "CoverageStatus",
+      "type": "string"
+    },
+    "Evidence": {
+      "properties": {
+        "doc_id": {
+          "title": "Doc Id",
+          "type": "string"
+        },
+        "locator": {
+          "description": "section / page / paragraph in the dossier",
+          "title": "Locator",
+          "type": "string"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quote"
+        }
+      },
+      "required": [
+        "doc_id",
+        "locator"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Jurisdiction": {
+      "enum": [
+        "EU",
+        "INTL",
+        "CZ",
+        "DE"
+      ],
+      "title": "Jurisdiction",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "requirement": {
+      "description": "Requirement in plain words, as stated by the cited provision",
+      "title": "Requirement",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/CoverageStatus"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "citations": {
+      "items": {
+        "$ref": "#/$defs/Citation"
+      },
+      "minItems": 1,
+      "title": "Citations",
+      "type": "array"
+    },
+    "open_questions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Open Questions",
+      "type": "array"
+    },
+    "notes": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Notes"
+    }
+  },
+  "required": [
+    "requirement",
+    "status",
+    "citations"
+  ],
+  "title": "ComplianceItem",
+  "type": "object"
+}

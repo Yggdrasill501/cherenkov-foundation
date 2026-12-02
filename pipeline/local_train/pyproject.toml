@@ -1,0 +1,9 @@
+[project]
+name = "local-train"
+version = "0.1.0"
+description = "Local MLX LoRA smoke test (Qwen3-4B-4bit) for the Cherenkov country adapter"
+requires-python = ">=3.11,<3.14"
+dependencies = ["mlx-lm", "pydantic>=2"]
+
+[tool.uv]
+package = false

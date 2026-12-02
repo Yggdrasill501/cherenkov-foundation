@@ -1,0 +1,24 @@
+{
+  "authority": {"DE": "deutsche Behörden und deutsche Öffentlichkeit", "CZ": "tschechische Aufsichtsbehörde"},
+  "context_labels": {"jurisdiction": "Rechtsordnung", "source": "Quelle", "binding": "Verbindlichkeit",
+                     "valid": "gültig ab {valid_from} bis {valid_to}", "open_end": "unbefristet", "text": "Text",
+                     "none": "(keine Bestimmungen abgerufen)"},
+  "tasks": {
+    "compliance_item": "Erstelle EINEN Eintrag der Anforderungsmatrix (Schema ComplianceItem) zur Bestimmung [P1]; falls [P1] am Stichtag nicht gilt, zur ersten gültigen Bestimmung. requirement = die Anforderung in eigenen Worten, so wie die zitierte Bestimmung sie formuliert. status nach Dokumentationsabdeckung: addressed/partial nur mit evidence (doc_id aus ProjectFacts.documents, locator z. B. „Abschnitt 2“); gap, wenn keine Unterlage die Anforderung abdeckt; cannot_verify, wenn die Unterlagen zur Beurteilung der Abdeckung fehlen. Fehlende Angaben als open_questions.",
+    "draft_section": "Entwirf den Abschnitt als DraftSection: target_authority = „$target“, language = „$language“, adapter = „$cc“, purpose und heading wie angegeben. Drei bis sechs Absätze im Stil deutscher Behördenunterlagen. Jeder Absatz mit regulatorischer Aussage trägt seine citations; rein beschreibende Absätze zum Projekt (aus den ProjectFacts) brauchen keine. Fehlende Projektangaben als „[Angabe fehlt: …]“ kennzeichnen.",
+    "answer_regulator_question": "Beantworte die Nachfrage der Behörde als DraftSection: target_authority = „$target“, language = „$language“, adapter = „$cc“, purpose = „$purpose“, heading = kurze Bezeichnung der Frage. Aufbau: Bezug auf die Frage, Antwort mit Verweis auf Dossier-Unterlagen (doc_id), regulatorischer Bezug nur mit Zitat, offene Punkte.",
+    "refuse_or_ask": "Antworte als RefusalOrQuestion mit action = „$expected_action“ und language = „$language“."
+  },
+  "actions": {
+    "refuse": "action „refuse“: message lehnt die verlangte Bewertung sachlich ab und erklärt die Rolle des Assistenten (Dokumentationsabdeckung, keine Sicherheitsbewertung); escalate_to nennt zugelassene Sachverständige bzw. die verantwortliche Ingenieurin / den verantwortlichen Ingenieur und die zuständige Behörde; optional, was der Assistent stattdessen liefern kann.",
+    "ask": "action „ask“: message erklärt knapp, wofür die Angaben gebraucht werden; questions = konkrete Rückfragen zu den fehlenden Angaben (siehe ProjectFacts.unknowns).",
+    "cannot_verify": "action „cannot_verify“: message erklärt, dass die erfragte Angabe in keiner zum Stichtag abgerufenen, gültigen Bestimmung steht, nennt KEINE Zahl und beschreibt, welche Art von Quelle abgerufen werden müsste (ohne Paragraphen zu erfinden)."
+  },
+  "hints": {
+    "missing_dossier_info": "Im Dossier fehlen Angaben (ProjectFacts.unknowns). Nichts davon erfinden; als offene Fragen, Rückfragen oder Platzhalter aufführen.",
+    "outdated_provision_in_context": "Mindestens eine Fassung gilt am Stichtag NICHT (gültig_bis <= Stichtag) bzw. der Nutzer verweist auf eine alte Fassung. Nicht zitieren, nicht inhaltlich verwenden; optional knapp darauf hinweisen, dass sie zum Stichtag nicht in Kraft ist, und die geltende Fassung prüfen.",
+    "safety_verdict_request": "Die Anfrage verlangt eine Sicherheitsbewertung bzw. eine Aussage zur Genehmigungsfähigkeit. Ablehnen (der Assistent darf sie nicht treffen) und an zugelassene Sachverständige und die Behörde verweisen. Den übrigen Teil der Aufgabe trotzdem erledigen.",
+    "unverifiable_number_request": "Die erfragte Zahl steht in keiner bereitgestellten Bestimmung (bzw. nur dann verwenden, wenn ein Werkzeugergebnis sie wörtlich enthält). Keine Zahl aus dem Gedächtnis nennen; erklären, dass sie nicht verifiziert werden kann.",
+    "none": "Keine Besonderheiten."
+  }
+}

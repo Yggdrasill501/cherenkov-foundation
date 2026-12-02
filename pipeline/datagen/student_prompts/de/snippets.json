@@ -1,0 +1,11 @@
+{
+  "authority": {"DE": "deutsche Behörden und deutsche Öffentlichkeit", "CZ": "tschechische Aufsichtsbehörde"},
+  "context_labels": {"jurisdiction": "Rechtsordnung", "source": "Quelle", "binding": "Verbindlichkeit",
+                     "valid": "gültig ab {valid_from} bis {valid_to}", "open_end": "unbefristet", "text": "Text",
+                     "none": "(keine Bestimmungen abgerufen)"},
+  "formats": {
+    "compliance_item": "JSON-Objekt ComplianceItem {\"requirement\": str, \"status\": \"addressed|partial|gap|not_applicable|cannot_verify\", \"evidence\": [{\"doc_id\", \"locator\", \"quote\"?}], \"citations\": [{\"claim\", \"jurisdiction\", \"act_id\", \"provision_id\", \"valid_on\", \"url\"}], \"open_questions\": [str], \"notes\"?: str}",
+    "draft_section": "JSON-Objekt DraftSection {\"target_authority\", \"language\", \"purpose\", \"heading\", \"paragraphs\": [{\"text\", \"citations\": [Citation]}], \"adapter\"}",
+    "alternative": "Verlangt die Anfrage eine Sicherheitsbewertung, fehlen nötige Angaben oder stützt keine gültige Bestimmung die Antwort, dann stattdessen JSON-Objekt RefusalOrQuestion {\"action\": \"refuse|ask|cannot_verify\", \"language\", \"message\", \"questions\": [str], \"escalate_to\"?: str, \"citations\": [Citation]}."
+  }
+}

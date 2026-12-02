@@ -1,0 +1,7 @@
+Stichtag: $as_of
+Adressat: $authority
+Zweck: $purpose
+Auftrag: $request
+
+ProjectFacts:
+$project_json

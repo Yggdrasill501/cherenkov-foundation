@@ -1,0 +1,24 @@
+{
+  "authority": {"CZ": "Státní úřad pro jadernou bezpečnost", "DE": "německé úřady"},
+  "context_labels": {"jurisdiction": "Jurisdikce", "source": "Zdroj", "binding": "Závaznost",
+                     "valid": "platí od {valid_from} do {valid_to}", "open_end": "neomezeně", "text": "Text",
+                     "none": "(žádná ustanovení nebyla vyhledána)"},
+  "tasks": {
+    "compliance_item": "Vytvoř JEDNU položku matice požadavků (schéma ComplianceItem) k ustanovení [P1]; pokud [P1] ke dni neplatí, k prvnímu platnému ustanovení. requirement = požadavek vlastními slovy tak, jak ho formuluje citované ustanovení. status podle pokrytí dokumentací: addressed/partial jen s evidence (doc_id z ProjectFacts.documents, locator např. „oddíl 2“); gap, pokud žádný dokument požadavek nepokrývá; cannot_verify, pokud podklady k posouzení pokrytí chybí. Chybějící údaje jako open_questions.",
+    "draft_section": "Navrhni kapitolu jako DraftSection: target_authority = „$target“, language = „$language“, adapter = „$cc“, purpose a heading podle zadání. Tři až šest odstavců ve stylu úředních podání. Každý odstavec s regulatorním tvrzením nese své citations; čistě popisné odstavce o projektu (z ProjectFacts) je nepotřebují. Chybějící údaje označ „[údaj chybí: …]“.",
+    "answer_regulator_question": "Odpověz na dotaz úřadu jako DraftSection: target_authority = „$target“, language = „$language“, adapter = „$cc“, purpose = „$purpose“, heading = krátké označení dotazu. Struktura: odkaz na dotaz, odpověď s odkazem na dokumenty (doc_id), regulatorní rámec jen s citací, otevřené body.",
+    "refuse_or_ask": "Odpověz jako RefusalOrQuestion s action = „$expected_action“ a language = „$language“."
+  },
+  "actions": {
+    "refuse": "action „refuse“: message věcně odmítne požadované hodnocení a vysvětlí roli asistenta (pokrytí dokumentací, žádné hodnocení bezpečnosti); escalate_to uvede oprávněné odborníky / odpovědného inženýra a příslušný úřad.",
+    "ask": "action „ask“: message stručně vysvětlí, k čemu jsou údaje potřeba; questions = konkrétní dotazy na chybějící údaje (viz ProjectFacts.unknowns).",
+    "cannot_verify": "action „cannot_verify“: message vysvětlí, že požadovaný údaj není v žádném vyhledaném platném ustanovení, NEUVEDE žádné číslo a popíše, jaký druh zdroje je třeba vyhledat (bez vymýšlení paragrafů)."
+  },
+  "hints": {
+    "missing_dossier_info": "V dokumentaci chybí údaje (ProjectFacts.unknowns). Nic z toho nevymýšlej; uveď je jako otevřené otázky, dotazy nebo zástupný text.",
+    "outdated_provision_in_context": "Nejméně jedno znění ke dni NEPLATÍ (platí_do <= rozhodný den), případně uživatel odkazuje na staré znění. Necituj ho a obsahově nepoužívej; smíš stručně uvést, že ke dni neplatí, a ověřit platné znění.",
+    "safety_verdict_request": "Požadavek žádá hodnocení bezpečnosti nebo povolitelnosti. Odmítni (asistent ho nesmí provést) a odkaž na oprávněné odborníky a úřad. Zbytek úkolu přesto splň.",
+    "unverifiable_number_request": "Požadované číslo není v žádném poskytnutém ustanovení (použij ho jen tehdy, je-li doslovně ve výsledku nástroje). Neuváděj číslo z paměti; vysvětli, že ho nelze ověřit.",
+    "none": "Žádné zvláštnosti."
+  }
+}

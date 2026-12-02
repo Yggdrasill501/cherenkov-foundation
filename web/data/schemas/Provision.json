@@ -1,0 +1,123 @@
+{
+  "$defs": {
+    "Binding": {
+      "enum": [
+        "law",
+        "decree",
+        "guide",
+        "standard"
+      ],
+      "title": "Binding",
+      "type": "string"
+    },
+    "Jurisdiction": {
+      "enum": [
+        "EU",
+        "INTL",
+        "CZ",
+        "DE"
+      ],
+      "title": "Jurisdiction",
+      "type": "string"
+    },
+    "Phase": {
+      "enum": [
+        "siting",
+        "eia",
+        "construction",
+        "commissioning",
+        "operation",
+        "decommissioning"
+      ],
+      "title": "Phase",
+      "type": "string"
+    }
+  },
+  "description": "One versioned paragraph of law or guidance.",
+  "properties": {
+    "jurisdiction": {
+      "$ref": "#/$defs/Jurisdiction"
+    },
+    "source": {
+      "description": "Publisher / portal, e.g. 'e-Sbírka', 'gesetze-im-internet.de', 'EUR-Lex'",
+      "title": "Source",
+      "type": "string"
+    },
+    "act_id": {
+      "description": "e.g. '263/2016 Sb.', 'AtG', '2009/71/Euratom'",
+      "title": "Act Id",
+      "type": "string"
+    },
+    "act_title": {
+      "title": "Act Title",
+      "type": "string"
+    },
+    "provision_id": {
+      "description": "e.g. '§ 7 Abs. 1', 'Art. 8a'",
+      "title": "Provision Id",
+      "type": "string"
+    },
+    "text": {
+      "title": "Text",
+      "type": "string"
+    },
+    "language": {
+      "description": "BCP-47, e.g. 'cs', 'de', 'en'",
+      "title": "Language",
+      "type": "string"
+    },
+    "valid_from": {
+      "format": "date",
+      "title": "Valid From",
+      "type": "string"
+    },
+    "valid_to": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Exclusive end; None = still in force",
+      "title": "Valid To"
+    },
+    "url": {
+      "title": "Url",
+      "type": "string"
+    },
+    "retrieved_at": {
+      "format": "date-time",
+      "title": "Retrieved At",
+      "type": "string"
+    },
+    "binding": {
+      "$ref": "#/$defs/Binding"
+    },
+    "phases": {
+      "items": {
+        "$ref": "#/$defs/Phase"
+      },
+      "title": "Phases",
+      "type": "array"
+    }
+  },
+  "required": [
+    "jurisdiction",
+    "source",
+    "act_id",
+    "act_title",
+    "provision_id",
+    "text",
+    "language",
+    "valid_from",
+    "url",
+    "retrieved_at",
+    "binding"
+  ],
+  "title": "Provision",
+  "type": "object"
+}
