@@ -33,8 +33,9 @@ uv run cherenkov export-corpus --fixtures   # corpus → web/data/corpus.json (d
 ## Deploy (GitHub → Vercel)
 
 1. Push to GitHub.
-2. Vercel → Add New Project → import the repo → **Root Directory: `web`** (framework auto-detects Next.js; Vercel
-   detects the pnpm workspace + Turborepo and installs from the repo root).
+2. Vercel → Add New Project → import the repo → leave **Root Directory at the repo root**. The root `vercel.json`
+   defines the project as services: `web` (Next.js, root `web/`) serves every public path. The Python in `pipeline/`
+   is offline tooling and is not deployed.
 3. Environment variables: copy the keys from `.env.example` (`NEBIUS_API_KEY`, model IDs).
 4. Every push to `main` deploys; PRs get preview URLs.
 
